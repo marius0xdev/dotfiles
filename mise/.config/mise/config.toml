@@ -4,7 +4,7 @@
 [tools]
 gh = "2.106.1"
 glab = "1.135.0"
-lazygit = "0.66.3"
+lazygit = "0.67.0"
 tmux = "3.8"
 starship = "1.28.0"
 atuin = "18.26.0"
