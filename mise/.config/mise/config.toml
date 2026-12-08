@@ -59,3 +59,5 @@ macos-x64 = { url = "https://releases.hashicorp.com/consul-template/0.43.1/consu
 # Keep tfenv's Terraform installs outside mise's per-version tfenv dir, so they
 # survive tfenv upgrades.
 TFENV_CONFIG_DIR = "{{env.HOME}}/.local/share/tfenv"
+# Stop Terraform from contacting HashiCorp's update-check (checkpoint) service.
+CHECKPOINT_DISABLE = "1"
