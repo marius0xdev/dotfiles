@@ -101,6 +101,7 @@ CLI tools are installed by mise (`mise/.config/mise/config.toml`); Homebrew inst
 
 - consul-template (mise's `http:` backend, which Renovate can't read) is matched by a regex, so Renovate bumps only its `version`. The `consul-template checksums` workflow then rewrites its download URLs and SHA-256 checksums from HashiCorp's SHA256SUMS, after checking that file's GPG signature against HashiCorp's pinned key fingerprint, and pushes a commit to the PR. mise refuses to install a download whose checksum doesn't match. To update by hand instead, change `version` and run `bash .github/scripts/consul-template-checksums.sh` (needs `gpg`).
 - sofka updates are proposed only once a release is 14 days old.
+- kubectl is capped below 1.37 via `allowedVersions` (version skew policy); raise the cap after a cluster upgrade.
 - The default Terraform version in `terraform/.terraform-version` is watched by Renovate's `terraform-version` manager. After merging, run `tfenv install` in `~` (tfenv would also install it on the first `terraform` run).
 - Not covered: the Brewfile (unversioned), the Homebrew installer pin in `bootstrap.sh` (verify it independently) and `nvim/.config/nvim/lazy-lock.json` (Renovate has no lazy.nvim manager; use `:Lazy update` in Neovim).
 
@@ -199,7 +200,9 @@ The bootstrap installs `macos/LaunchAgents/com.marius0xdev.capslock-escape.plist
 
 ### Kubernetes: kubectl and sofka
 
-Both via mise: `kubectl` on the 1.35 line, and [sofka](https://github.com/nklmilojevic/sofka) as the cluster TUI (chosen over k9s on 2026-11-05, on trial).
+Both via mise: `kubectl` on the 1.36 line, and [sofka](https://github.com/nklmilojevic/sofka) as the cluster TUI (chosen over k9s on 2026-11-05, on trial).
+
+kubectl is supported only within one minor version of the cluster's API server ([version skew policy](https://kubernetes.io/releases/version-skew-policy/#kubectl)). `renovate.json5` therefore caps kubectl below the next minor; raise the cap deliberately, after the clusters it talks to are upgraded. A project's own `mise.toml` can pin a different kubectl inside that repo.
 
 Why sofka: noticeably faster filtering and view switching on large clusters (its [own benchmark](https://github.com/nklmilojevic/sofka/blob/main/docs/benchmark-k9s.md), ~1,440 pods: filter 55 ms vs 626 ms, about half the memory), built-in Flux/Argo CD actions (`t`), an incident view (`X`), read-only guardrails (`--readonly` or per-context config) and a Catppuccin skin. Trade-offs: only ~4 months old, mostly one maintainer, releases every few days (we pin one at least two weeks old), and its macOS binaries are not signed/notarized. mise downloads them outside the browser, so Gatekeeper usually doesn't block them; if it does, run `xattr -d com.apple.quarantine "$(mise which sofka)"`.
 

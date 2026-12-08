@@ -36,5 +36,11 @@
       matchDepNames: ['sofka'],
       minimumReleaseAge: '14 days',
     },
+    {
+      // kubectl supports only ±1 minor of the API server (version skew policy).
+      // Raise this cap deliberately, after the clusters it talks to are upgraded.
+      matchDepNames: ['kubectl'],
+      allowedVersions: '<1.37',
+    },
   ],
 }
