@@ -10,7 +10,7 @@ starship = "1.27.0"
 atuin = "18.26.0"
 
 # Neovim + tools LazyVim relies on (search, file finding, treesitter parsers).
-neovim = "0.12.6"
+neovim = "0.12.7"
 ripgrep = "15.2.0"
 fd = "10.5.2"
 fzf = "0.75.0"
