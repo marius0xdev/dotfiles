@@ -154,7 +154,7 @@ Each program is typed into a shell, so quitting it leaves that window's zsh open
 
 ### lazygit
 
-Installed via mise; `lazygit/Library/Application Support/lazygit/config.yml` (macOS's lazygit config path) only sets the Catppuccin Mocha theme; otherwise defaults, like Omarchy. Start it with `lazygit` in a repo, or `Space g g` inside LazyVim. lazygit creates an empty `config.yml` on its first run; if Stow reports a conflict for it, delete that empty file and rerun the bootstrap.
+Installed via mise; `lazygit/Library/Application Support/lazygit/config.yml` (macOS's lazygit config path) only sets the Catppuccin Mocha theme and `update.method: never` (lazygit still checks GitHub for new releases daily, but shows only a small note in the bottom-right corner instead of an update menu at startup; updates come through mise and Renovate); otherwise defaults, like Omarchy. Start it with `lazygit` in a repo, or `Space g g` inside LazyVim. lazygit creates an empty `config.yml` on its first run; if Stow reports a conflict for it, delete that empty file and rerun the bootstrap.
 
 ### Starship prompt
 
