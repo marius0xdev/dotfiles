@@ -1,6 +1,7 @@
 # lazygit config (macOS reads ~/Library/Application Support/lazygit/config.yml).
-# Omarchy ships an empty lazygit config, i.e. defaults; the only addition here is
-# the Catppuccin Mocha (blue) theme to match Ghostty, tmux and Neovim.
+# Omarchy ships an empty lazygit config, i.e. defaults; the additions here are
+# the Catppuccin Mocha (blue) theme to match Ghostty, tmux and Neovim, and no
+# update reminders (below).
 # Theme: MIT, https://github.com/catppuccin/lazygit/blob/main/themes-mergable/mocha/blue.yml
 gui:
   theme:
@@ -31,3 +32,11 @@ gui:
       - '#cdd6f4'
     authorColors:
       '*': '#b4befe'
+
+# lazygit is pinned by mise and updated through Renovate PRs. Since 0.67.0
+# lazygit checks GitHub for a newer release daily and, by default ('prompt'),
+# shows an update menu at startup. 'never' keeps only a small note in the
+# bottom-right corner; the check itself can't be turned off in the config.
+# For a mise install lazygit never replaces the binary itself.
+update:
+  method: never
