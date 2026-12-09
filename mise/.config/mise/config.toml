@@ -37,7 +37,7 @@ viddy = "1.3.1"
 
 # Node.js LTS: Claude Code uses it to check the JavaScript in the HTML pages
 # (artifacts) it writes, e.g. `node --check`.
-node = "26.13.1"
+node = "26.15.0"
 
 # herdr: terminal multiplexer for coding agents (panes, detach/reattach, shows
 # which agent is working, blocked or idle).
