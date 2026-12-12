@@ -7,7 +7,7 @@ glab = "1.135.0"
 lazygit = "0.67.0"
 tmux = "3.8"
 starship = "1.28.0"
-atuin = "18.26.0"
+atuin = "18.28.0"
 
 # Neovim + tools LazyVim relies on (search, file finding, treesitter parsers).
 neovim = "0.12.7"
